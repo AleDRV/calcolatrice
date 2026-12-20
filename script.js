@@ -135,6 +135,7 @@ const keyMap = {
 document.addEventListener('keydown', function (evento) {
   const valore = keyMap[evento.key];
   if (valore) {
+    evento.preventDefault();
     premiTasto(valore);
   }
 });
