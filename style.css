@@ -51,7 +51,15 @@ button:hover {
   background: #ff9500;
 }
 
-.cancella {
+.tasto-operatore:hover {
+  background: #ffaa33;
+}
+
+.tasto-cancella {
   background: #a5a5a5;
   grid-column: span 4;
+}
+
+.tasto-cancella:hover {
+  background: #c5c5c5;
 }
