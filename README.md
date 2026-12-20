@@ -31,7 +31,7 @@ Poi apri `index.html` nel browser.
 
 ## Prossimi passi
 
-- [ ] Layout responsive per smartphone
-- [ ] Supporto da tastiera
-- [ ] Miglioramenti di accessibilità
+- [x] Layout responsive per smartphone
+- [x] Supporto da tastiera
+- [x] Miglioramenti di accessibilità
 - [ ] Test automatici

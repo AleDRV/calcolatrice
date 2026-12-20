@@ -50,7 +50,13 @@ button:hover {
   background: #4b4b66;
 }
 
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
 .tasto-operatore {
+  color: #1e1e2e;
   background: #ff9500;
 }
 
@@ -59,6 +65,7 @@ button:hover {
 }
 
 .tasto-cancella {
+  color: #1e1e2e;
   background: #a5a5a5;
   grid-column: span 4;
 }
