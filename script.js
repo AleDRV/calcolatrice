@@ -1,38 +1,77 @@
-// 1. Prendo gli elementi della pagina
 const display = document.querySelector('.display');
 const tasti = document.querySelectorAll('.tasti button');
 
 let primoNumero = null;
 let operatore = null;
 let nuovoNumero = false;
+let inErrore = false;
 
 function calcola(a, op, b) {
+  let risultato;
   switch (op) {
     case '+':
-      return a + b;
+      risultato = a + b;
+      break;
     case '−':
-      return a - b;
+      risultato = a - b;
+      break;
     case '×':
-      return a * b;
+      risultato = a * b;
+      break;
     case '÷':
-      return a / b;
+      if (b === 0) {
+        primoNumero = null;
+        operatore = null;
+        inErrore = true;
+        return 'Errore';
+      }
+      risultato = a / b;
+      break;
     default:
       return b;
   }
+  if (Number.isInteger(risultato)) {
+    return risultato.toString();
+  } else {
+    let numeroDecimali = 10;
+    let risultatoArrotondato = parseFloat(risultato.toFixed(numeroDecimali));
+    while (
+      risultatoArrotondato.toString().endsWith('0') &&
+      numeroDecimali > 0
+    ) {
+      numeroDecimali--;
+      risultatoArrotondato = parseFloat(risultato.toFixed(numeroDecimali));
+    }
+    return risultatoArrotondato.toString();
+  }
 }
 
-// 2. Ad ogni tasto aggiungo un "ascolatore" del clic
 tasti.forEach(function (tasto) {
   tasto.addEventListener('click', function () {
     const valore = tasto.textContent;
-    let check = true;
-    if (display.textContent === 'Errore: divisione per zero') {
-      check = false;
+
+    if (valore === '.') {
+      if (inErrore) {
+        return;
+      }
+      if (nuovoNumero || display.textContent === '0') {
+        display.textContent = '0.';
+        nuovoNumero = false;
+        inErrore = false;
+      }
+      if (!display.textContent.includes('.')) {
+        display.textContent += '.';
+      }
+      return;
     }
 
     if ('÷×−+'.includes(valore)) {
-      if (!check) {
+      if (inErrore) {
         return;
+      }
+      if (primoNumero !== null && operatore !== null && !nuovoNumero) {
+        const secondoNumero = Number(display.textContent);
+        display.textContent = calcola(primoNumero, operatore, secondoNumero);
       }
       primoNumero = Number(display.textContent);
       operatore = valore;
@@ -41,17 +80,10 @@ tasti.forEach(function (tasto) {
     }
 
     if (valore === '=') {
-      if (!check) {
+      if (inErrore) {
         return;
       }
       const secondoNumero = Number(display.textContent);
-      if (operatore === '÷' && secondoNumero === 0) {
-        display.textContent = 'Errore: divisione per zero';
-        primoNumero = null;
-        operatore = null;
-        nuovoNumero = true;
-        return;
-      }
       display.textContent = calcola(primoNumero, operatore, secondoNumero);
       nuovoNumero = true;
       return;
@@ -62,12 +94,14 @@ tasti.forEach(function (tasto) {
       primoNumero = null;
       operatore = null;
       nuovoNumero = false;
+      inErrore = false;
       return;
     }
 
     if (nuovoNumero || display.textContent === '0') {
       display.textContent = valore;
       nuovoNumero = false;
+      inErrore = false;
     } else {
       display.textContent += valore;
     }
