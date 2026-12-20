@@ -12,7 +12,7 @@ export function calcola(a, op, b) {
       break;
     case '÷':
       if (b === 0) {
-        return 'Errore';
+        return 'Error';
       }
       risultato = a / b;
       break;

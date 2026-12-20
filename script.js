@@ -31,7 +31,7 @@ function premiTasto(valore) {
     if (primoNumero !== null && operatore !== null && !nuovoNumero) {
       const secondoNumero = Number(display.textContent);
       display.textContent = calcola(primoNumero, operatore, secondoNumero);
-      if (display.textContent === 'Errore') {
+      if (display.textContent === 'Error') {
         inErrore = true;
         primoNumero = null;
         operatore = null;
@@ -51,7 +51,7 @@ function premiTasto(valore) {
     }
     const secondoNumero = Number(display.textContent);
     display.textContent = calcola(primoNumero, operatore, secondoNumero);
-    if (display.textContent === 'Errore') {
+    if (display.textContent === 'Error') {
       inErrore = true;
       primoNumero = null;
       operatore = null;

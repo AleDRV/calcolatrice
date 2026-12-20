@@ -19,7 +19,7 @@ test('divide due numeri', () => {
 });
 
 test('divide per zero', () => {
-  assert.equal(calcola(10, '÷', 0), 'Errore');
+  assert.equal(calcola(10, '÷', 0), 'Error');
 });
 
 test('gestisce numeri decimali', () => {
