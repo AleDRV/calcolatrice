@@ -34,76 +34,78 @@ function calcola(a, op, b) {
   }
 }
 
-tasti.forEach(function (tasto) {
-  tasto.addEventListener('click', function () {
-    const valore = tasto.textContent;
-
-    if (valore === '.') {
-      if (inErrore) {
-        return;
-      }
-      if (nuovoNumero || display.textContent === '0') {
-        display.textContent = '0.';
-        nuovoNumero = false;
-        inErrore = false;
-      }
-      if (!display.textContent.includes('.')) {
-        display.textContent += '.';
-      }
+function premiTasto(valore) {
+  if (valore === '.') {
+    if (inErrore) {
       return;
     }
+    if (nuovoNumero || display.textContent === '0') {
+      display.textContent = '0.';
+      nuovoNumero = false;
+      inErrore = false;
+    }
+    if (!display.textContent.includes('.')) {
+      display.textContent += '.';
+    }
+    return;
+  }
 
-    if ('÷×−+'.includes(valore)) {
-      if (inErrore) {
-        return;
-      }
-      if (primoNumero !== null && operatore !== null && !nuovoNumero) {
-        const secondoNumero = Number(display.textContent);
-        display.textContent = calcola(primoNumero, operatore, secondoNumero);
-        if (display.textContent === 'Errore') {
-          inErrore = true;
-          primoNumero = null;
-          operatore = null;
-          nuovoNumero = true;
-          return;
-        }
-      }
-      primoNumero = Number(display.textContent);
-      operatore = valore;
-      nuovoNumero = true;
+  if ('÷×−+'.includes(valore)) {
+    if (inErrore) {
       return;
     }
-
-    if (valore === '=') {
-      if (inErrore) {
-        return;
-      }
+    if (primoNumero !== null && operatore !== null && !nuovoNumero) {
       const secondoNumero = Number(display.textContent);
       display.textContent = calcola(primoNumero, operatore, secondoNumero);
       if (display.textContent === 'Errore') {
         inErrore = true;
         primoNumero = null;
         operatore = null;
+        nuovoNumero = true;
+        return;
       }
-      nuovoNumero = true;
+    }
+    primoNumero = Number(display.textContent);
+    operatore = valore;
+    nuovoNumero = true;
+    return;
+  }
+
+  if (valore === '=') {
+    if (inErrore) {
       return;
     }
-
-    if (valore === 'C') {
-      display.textContent = '0';
+    const secondoNumero = Number(display.textContent);
+    display.textContent = calcola(primoNumero, operatore, secondoNumero);
+    if (display.textContent === 'Errore') {
+      inErrore = true;
       primoNumero = null;
       operatore = null;
-      nuovoNumero = false;
-      inErrore = false;
-      return;
     }
+    nuovoNumero = true;
+    return;
+  }
 
-    if (nuovoNumero || display.textContent === '0') {
-      display.textContent = valore;
-      nuovoNumero = false;
-      inErrore = false;
-    } else {
-      display.textContent += valore;
-    }
+  if (valore === 'C') {
+    display.textContent = '0';
+    primoNumero = null;
+    operatore = null;
+    nuovoNumero = false;
+    inErrore = false;
+    return;
+  }
+
+  if (nuovoNumero || display.textContent === '0') {
+    display.textContent = valore;
+    nuovoNumero = false;
+    inErrore = false;
+  } else {
+    display.textContent += valore;
+  }
+}
+
+tasti.forEach(function (tasto) {
+  tasto.addEventListener('click', function () {
+    premiTasto(tasto.textContent);
   });
 });
