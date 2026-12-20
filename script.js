@@ -33,16 +33,7 @@ function calcola(a, op, b) {
   if (Number.isInteger(risultato)) {
     return risultato.toString();
   } else {
-    let numeroDecimali = 10;
-    let risultatoArrotondato = parseFloat(risultato.toFixed(numeroDecimali));
-    while (
-      risultatoArrotondato.toString().endsWith('0') &&
-      numeroDecimali > 0
-    ) {
-      numeroDecimali--;
-      risultatoArrotondato = parseFloat(risultato.toFixed(numeroDecimali));
-    }
-    return risultatoArrotondato.toString();
+    return Number.parseFloat(risultato.toFixed(10)).toString();
   }
 }
 
