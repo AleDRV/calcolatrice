@@ -20,9 +20,6 @@ function calcola(a, op, b) {
       break;
     case '÷':
       if (b === 0) {
-        primoNumero = null;
-        operatore = null;
-        inErrore = true;
         return 'Errore';
       }
       risultato = a / b;
@@ -63,6 +60,13 @@ tasti.forEach(function (tasto) {
       if (primoNumero !== null && operatore !== null && !nuovoNumero) {
         const secondoNumero = Number(display.textContent);
         display.textContent = calcola(primoNumero, operatore, secondoNumero);
+        if (display.textContent === 'Errore') {
+          inErrore = true;
+          primoNumero = null;
+          operatore = null;
+          nuovoNumero = true;
+          return;
+        }
       }
       primoNumero = Number(display.textContent);
       operatore = valore;
@@ -76,6 +80,11 @@ tasti.forEach(function (tasto) {
       }
       const secondoNumero = Number(display.textContent);
       display.textContent = calcola(primoNumero, operatore, secondoNumero);
+      if (display.textContent === 'Errore') {
+        inErrore = true;
+        primoNumero = null;
+        operatore = null;
+      }
       nuovoNumero = true;
       return;
     }
