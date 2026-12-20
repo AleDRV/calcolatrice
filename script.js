@@ -1,3 +1,5 @@
+import { calcola } from './calcola.js';
+
 const display = document.querySelector('.display');
 const tasti = document.querySelectorAll('.tasti button');
 
@@ -5,34 +7,6 @@ let primoNumero = null;
 let operatore = null;
 let nuovoNumero = false;
 let inErrore = false;
-
-function calcola(a, op, b) {
-  let risultato;
-  switch (op) {
-    case '+':
-      risultato = a + b;
-      break;
-    case '−':
-      risultato = a - b;
-      break;
-    case '×':
-      risultato = a * b;
-      break;
-    case '÷':
-      if (b === 0) {
-        return 'Errore';
-      }
-      risultato = a / b;
-      break;
-    default:
-      return b;
-  }
-  if (Number.isInteger(risultato)) {
-    return risultato.toString();
-  } else {
-    return Number.parseFloat(risultato.toFixed(10)).toString();
-  }
-}
 
 function premiTasto(valore) {
   if (valore === '.') {
