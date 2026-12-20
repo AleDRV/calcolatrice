@@ -3,7 +3,7 @@
 Una calcolatrice web scritta in **HTML, CSS e JavaScript puri**, senza librerie né framework.
 È il mio primo progetto per imparare lo sviluppo web.
 
-👉 **Provala online:** https://aledrv.github.io/calcolatrice/
+👉 **Provala online:** <https://aledrv.github.io/calcolatrice/>
 
 ## Funzionalità
 
