@@ -34,4 +34,4 @@ Poi apri `index.html` nel browser.
 - [x] Layout responsive per smartphone
 - [x] Supporto da tastiera
 - [x] Miglioramenti di accessibilità
-- [ ] Test automatici
+- [x] Test automatici
