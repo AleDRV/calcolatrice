@@ -1,32 +1,33 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calcolatrice</title>
+    <title>Calculator</title>
+    <meta name="description" content="A web calculator built with plain HTML, CSS and JavaScript." />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="calcolatrice">
+    <main class="calcolatrice" aria-label="Calculator">
       <output class="display" aria-live="polite">0</output>
       <div class="tasti">
         <button>7</button>
         <button>8</button>
         <button>9</button>
-        <button class="tasto-operatore" aria-label="Diviso">÷</button>
+        <button class="tasto-operatore" aria-label="Divide">÷</button>
         <button>4</button>
         <button>5</button>
         <button>6</button>
-        <button class="tasto-operatore" aria-label="Per">×</button>
+        <button class="tasto-operatore" aria-label="Multiply">×</button>
         <button>1</button>
         <button>2</button>
         <button>3</button>
-        <button class="tasto-operatore" aria-label="Meno">−</button>
+        <button class="tasto-operatore" aria-label="Minus">−</button>
         <button>0</button>
         <button>.</button>
-        <button class="tasto-operatore" aria-label="Uguale">=</button>
-        <button class="tasto-operatore" aria-label="Più">+</button>
-        <button class="tasto-cancella" aria-label="Cancella">C</button>
+        <button class="tasto-operatore" aria-label="Equals">=</button>
+        <button class="tasto-operatore" aria-label="Plus">+</button>
+        <button class="tasto-cancella" aria-label="Clear">C</button>
       </div>
     </main>
     <script src="script.js" type="module"></script>

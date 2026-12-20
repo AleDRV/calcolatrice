@@ -1,37 +1,43 @@
-# 🧮 Calcolatrice
+# 🧮 Calculator
 
-Una calcolatrice web scritta in **HTML, CSS e JavaScript puri**, senza librerie né framework.
-È il mio primo progetto per imparare lo sviluppo web.
+A web calculator written in **plain HTML, CSS and JavaScript**, with no libraries or frameworks.
+It's my first project for learning web development.
 
-👉 **Provala online:** <https://aledrv.github.io/calcolatrice/>
+👉 **Try it online:** <https://aledrv.github.io/calcolatrice/>
 
-## Funzionalità
+## Features
 
-- Le quattro operazioni: addizione, sottrazione, moltiplicazione e divisione
-- Operazioni in catena (es. `2 + 3 + 4 =` dà `9`)
-- Numeri decimali
-- Arrotondamento degli errori di virgola mobile (`0.1 + 0.2 = 0.3`)
-- Gestione della divisione per zero
-- Tasto C per azzerare
+- The four basic operations: addition, subtraction, multiplication and division
+- Chained operations (e.g. `2 + 3 + 4 =` gives `9`)
+- Decimal numbers
+- Rounding of floating point errors (`0.1 + 0.2 = 0.3`)
+- Division by zero handling
+- C key to clear
 
-## Tecnologie
+## Technologies
 
-- **HTML5**: struttura semantica della pagina
-- **CSS3**: layout con CSS
-- **JavaScript**: gestione degli eventi, manipolazione del DOM, stato dell'applicazione
+- **HTML5**: semantic page structure
+- **CSS3**: layout with CSS
+- **JavaScript**: event handling, DOM manipulation, application state
 
-## Come avviarla in locale
+## Running it locally
 
 ```bash
 git clone https://github.com/AleDRV/calcolatrice.git
 cd calcolatrice
 ```
 
-Poi apri `index.html` nel browser.
+Then open `index.html` in your browser.
 
-## Prossimi passi
+## Running the tests
 
-- [x] Layout responsive per smartphone
-- [x] Supporto da tastiera
-- [x] Miglioramenti di accessibilità
-- [x] Test automatici
+```bash
+npm test
+```
+
+## Next steps
+
+- [x] Responsive layout for phones
+- [x] Keyboard support
+- [x] Accessibility improvements
+- [x] Automated tests
